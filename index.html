@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的跑步與恢復儀表板</title>
+<style>
+:root{--bg:#eef2f4;--card:#fff;--tx:#12222b;--mu:#62757f;--ln:#dbe3e7;--z1:#9cc7e0;--z2:#4f9fcf;--z3:#3a9a6b;--z4:#e0a62b;--z5:#d9472b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a20;--card:#17262e;--tx:#e8f0f3;--mu:#8ba0aa;--ln:#27394333}}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:18px 14px 40px}
+h1{font-size:24px;margin:6px 0 0}.sub{color:var(--mu);font-size:13px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin:16px 0}
+.k,.c{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.k b{display:block;font-size:26px;line-height:1.2}.k span{color:var(--mu);font-size:12px}
+.w{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+h2{font-size:15px;margin:0 0 4px}svg{width:100%;height:auto;display:block}
+.lg{font-size:12px;color:var(--mu)}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px}.lg i:first-child{margin-left:0}
+.zb{display:flex;height:24px;border-radius:5px;overflow:hidden;margin:10px 0}.zb div{min-width:2px}
+</style></head><body><main>
+<h1>跑步與恢復儀表板</h1><div class="sub" id="up">載入中…</div>
+<div class="g" id="k"></div>
+<div class="w">
+<div class="c"><h2>每週跑量（公里）</h2><div id="wk"></div></div>
+<div class="c"><h2>每次跑步配速（分/公里，越高越快）</h2><div id="pc"></div></div>
+<div class="c"><h2>近 30 天跑步心率區間</h2><div class="zb" id="zb"></div><div class="lg" id="zl"></div></div>
+<div class="c"><h2>每次跑步平均心率</h2><div id="hr"></div></div>
+<div class="c"><h2>睡眠時數（小時）</h2><div id="sl"></div><div class="lg"><i style="background:var(--z2)"></i>深睡<i style="background:var(--z1)"></i>淺睡<i style="background:var(--z4)"></i>REM</div></div>
+<div class="c"><h2>HRV（昨夜平均 / 7 日平均）</h2><div id="hv"></div></div>
+<div class="c"><h2>靜息心率</h2><div id="rh"></div></div>
+<div class="c"><h2>Body Battery 每日最高</h2><div id="bb"></div></div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),Z=['var(--z1)','var(--z2)','var(--z3)','var(--z4)','var(--z5)'];
+const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null},f=(x,d=0)=>x==null?'–':x.toFixed(d);
+const mmss=v=>Math.floor(v)+':'+String(Math.floor(v%1*60)).padStart(2,'0');
+function chart(id,lab,S,o={}){const el=$('#'+id),n=lab.length;if(!n){el.innerHTML='<div class=sub>尚無資料</div>';return}
+const W=640,H=190,L=40,R=8,T=10,B=22,bar=S[0].bar;let hi,lo;
+if(o.stack){hi=Math.max(...lab.map((_,i)=>S.reduce((a,s)=>a+(s.v[i]||0),0)));lo=0}
+else{const vs=S.flatMap(s=>s.v).filter(v=>v!=null);hi=Math.max(...vs);lo=bar?0:Math.min(...vs)}
+if(hi===lo)hi+=1;const pd=(hi-lo)*.08;hi+=pd;if(!bar)lo-=pd;
+const x=i=>L+(i+.5)*(W-L-R)/n,y=v=>o.inv?T+(v-lo)/(hi-lo)*(H-T-B):H-B-(v-lo)/(hi-lo)*(H-T-B),bw=Math.min(26,(W-L-R)/n*.7),fm=o.fmt||(q=>q.toFixed(0));
+let h=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,yy=y(v);h+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${L-5}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--mu)">${fm(v)}</text>`}
+const st=Math.ceil(n/7);lab.forEach((t,i)=>{if(i%st===0)h+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--mu)">${t}</text>`});
+const base=Array(n).fill(0);
+S.forEach(s=>{const c=s.c;if(s.bar)s.v.forEach((v,i)=>{if(v==null)return;const b=o.stack?base[i]:0,y1=y(b+v),y0=y(b);h+=`<rect x="${x(i)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.abs(y0-y1)}" fill="${c}" rx="2"/>`;if(o.stack)base[i]+=v});
+else{let d='',p=0;s.v.forEach((v,i)=>{if(v==null){p=0;return}d+=(p?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);p=1});h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${s.dash||0}"/>`;if(n<=45&&!s.dash)s.v.forEach((v,i)=>{if(v!=null)h+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="${c}"/>`})}});
+el.innerHTML=h+'</svg>'}
+fetch('data/data.json').then(r=>r.json()).then(d=>{
+const days=Object.entries(d.days).slice(-30),runs=d.activities.filter(a=>/running/.test(a.type||'')),dl=([k])=>k.slice(5);
+$('#up').textContent='更新時間 '+new Date(d.updated).toLocaleString('zh-TW');
+const cut=new Date(Date.now()-7*864e5).toLocaleDateString('sv'),r7=runs.filter(a=>a.date.slice(0,10)>=cut),last=k=>[...days].reverse().map(x=>x[1][k]).find(v=>v!=null);
+[[f(r7.reduce((s,a)=>s+a.km,0),1),'近 7 天跑量（公里）'],[r7.length,'近 7 天跑步次數'],[f(last('rhr')),'靜息心率'],[f(last('score')),'最近睡眠分數'],[f(last('hrv')),'HRV 昨夜平均'],[f(last('vo2'),1),'VO2 Max']].forEach(([v,t])=>$('#k').insertAdjacentHTML('beforeend',`<div class="k"><b>${v}</b><span>${t}</span></div>`));
+const wk={};runs.forEach(a=>{const[y,m,dd]=a.date.slice(0,10).split('-').map(Number),u=new Date(Date.UTC(y,m-1,dd));u.setUTCDate(u.getUTCDate()-(u.getUTCDay()+6)%7);const k=u.toISOString().slice(5,10);wk[k]=(wk[k]||0)+a.km});
+const wl=Object.keys(wk).slice(-12);chart('wk',wl,[{bar:1,c:'var(--z2)',v:wl.map(k=>+wk[k].toFixed(1))}],{fmt:q=>q.toFixed(0)});
+const r30=runs.filter(a=>a.speed).slice(-30),rl=r30.map(a=>a.date.slice(5,10));
+chart('pc',rl,[{c:'var(--z3)',v:r30.map(a=>1000/a.speed/60)}],{inv:1,fmt:mmss});
+chart('hr',rl,[{c:'var(--z5)',v:r30.map(a=>a.hr)}]);
+const z=[0,0,0,0,0];runs.filter(a=>a.date.slice(0,10)>=new Date(Date.now()-30*864e5).toLocaleDateString('sv')).forEach(a=>a.z.forEach((v,i)=>z[i]+=v));const zt=z.reduce((s,v)=>s+v,0)||1;
+$('#zb').innerHTML=z.map((v,i)=>`<div style="flex:${v};background:${Z[i]}"></div>`).join('');
+$('#zl').innerHTML=z.map((v,i)=>`<i style="background:${Z[i]}"></i>Z${i+1} ${(v/zt*100).toFixed(0)}%`).join('');
+const dd=days.map(dl),h=s=>days.map(x=>x[1][s]!=null?x[1][s]/3600:null);
+chart('sl',dd,[{bar:1,c:'var(--z2)',v:h('deep')},{bar:1,c:'var(--z1)',v:h('light')},{bar:1,c:'var(--z4)',v:h('rem')}],{stack:1,fmt:q=>q.toFixed(0)});
+chart('hv',dd,[{c:'var(--z2)',v:days.map(x=>x[1].hrv)},{c:'var(--z4)',dash:'5 4',v:days.map(x=>x[1].hrvWeekly)}]);
+chart('rh',dd,[{c:'var(--z5)',v:days.map(x=>x[1].rhr)}]);
+chart('bb',dd,[{bar:1,c:'var(--z3)',v:days.map(x=>x[1].bbMax)}]);
+}).catch(e=>{$('#up').textContent='還沒有資料：請先到 Actions 執行「Sync Garmin data」（'+e+'）'});
+</script></body></html>
