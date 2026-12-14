@@ -4,12 +4,13 @@ import datetime as dt
 
 
 def run(args):
-    r = subprocess.run(["gc-personal", *args], capture_output=True, text=True)
+    r = subprocess.run(["gc-personal", "--quiet", *args],
+                       capture_output=True, text=True)
     return r.returncode, r.stdout, r.stderr
 
 
 def shape(x, path="", depth=0):
-    if depth > 4:
+    if depth > 3:
         return
     if isinstance(x, dict):
         for k, v in x.items():
@@ -24,26 +25,43 @@ def shape(x, path="", depth=0):
 
 
 today = dt.date.today()
-yesterday = today - dt.timedelta(days=1)
-start = today - dt.timedelta(days=30)
+d1 = str(today - dt.timedelta(days=1))
+s7 = str(today - dt.timedelta(days=7))
+t = str(today)
 
-print("===== gc-personal --help =====")
-print(run(["--help"])[1])
+commands = [
+    "steps", "daily-summaries", "hrv-summaries", "hrv", "body-battery",
+    "stress", "heart-rate", "vo2-max", "sleep-summaries",
+    "heart-rate-zones", "spo2", "fitness-age",
+]
 
-jobs = {
-    "activities": ["activities", "--start", "0", "--limit", "5",
-                   "--start-date", str(start)],
-    "sleep": ["sleep", "--date", str(yesterday)],
-    "steps": ["steps", "--start-date", str(start), "--end-date", str(today)],
-}
+variants = [
+    ["--start-date", s7, "--end-date", t],
+    ["--date", d1],
+    ["--start", s7, "--end", t],
+    [],
+]
 
-for name, args in jobs.items():
-    print(f"\n===== {name} =====")
-    code, out, err = run(args)
-    if code != 0:
-        print("ERROR:", err[:300])
-        continue
-    try:
-        shape(json.loads(out))
-    except Exception:
-        print(f"Output is not JSON (length {len(out)})")
+for cmd in commands:
+    print(f"\n########## {cmd} ##########")
+    _, helptext, _ = run([cmd, "--help"])
+    print(helptext[:700])
+    ok = False
+    errors = []
+    for v in variants:
+        code, out, err = run([cmd, *v])
+        if code == 0:
+            try:
+                data = json.loads(out)
+            except Exception:
+                errors.append(f"{v}: not JSON")
+                continue
+            print(f">>> WORKED WITH: {' '.join(v) or '(no args)'}")
+            shape(data)
+            ok = True
+            break
+        errors.append(f"{' '.join(v)}: {err.strip()[-120:]}")
+    if not ok:
+        print(">>> ALL FAILED")
+        for e in errors:
+            print("   ", e)
