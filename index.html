@@ -12,19 +12,38 @@ h1{font-size:24px;margin:6px 0 0}.sub{color:var(--mu);font-size:13px}
 h2{font-size:15px;margin:0 0 4px}svg{width:100%;height:auto;display:block}
 .lg{font-size:12px;color:var(--mu)}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px}.lg i:first-child{margin-left:0}
 .zb{display:flex;height:24px;border-radius:5px;overflow:hidden;margin:10px 0}.zb div{min-width:2px}
+.ft button{font:inherit;border:1px solid var(--ln);background:none;color:var(--tx);border-radius:16px;padding:3px 12px;margin:0 6px 8px 0;cursor:pointer}.ft button.on{background:var(--z2);border-color:var(--z2);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--ln)}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}th{color:var(--mu);font-weight:500}tbody tr,tr[onclick]{cursor:pointer}tr[onclick]:hover{background:var(--bg)}
+.tg{font-size:12px;padding:1px 8px;border-radius:10px;background:var(--ln);color:var(--mu)}.tg.r{background:var(--z5);color:#fff}
+html{scroll-behavior:smooth}section{scroll-margin-top:56px}h2.sec{font-size:20px;margin:30px 0 10px}
+.nv{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap}.nv a{color:var(--tx);text-decoration:none;font-size:14px;border:1px solid var(--ln);background:var(--card);border-radius:18px;padding:5px 14px}.nv a:hover{border-color:var(--z2)}
 </style></head><body><main>
 <h1>跑步與恢復儀表板</h1><div class="sub" id="up">載入中…</div>
+<p id="sm" style="margin:8px 0 12px"></p>
+<nav class="nv"><a href="#race" id="nr">最新賽事剖析</a><a href="#sleep">睡眠與恢復</a><a href="#trend">訓練趨勢</a><a href="#timeline">賽事時間軸</a><a href="#records">紀錄與累計</a></nav>
 <div class="g" id="k"></div>
-<div class="w">
-<div class="c"><h2>每週跑量（公里）</h2><div id="wk"></div></div>
-<div class="c"><h2>每次跑步配速（分/公里，越高越快）</h2><div id="pc"></div></div>
-<div class="c"><h2>近 30 天跑步心率區間</h2><div class="zb" id="zb"></div><div class="lg" id="zl"></div></div>
-<div class="c"><h2>每次跑步平均心率</h2><div id="hr"></div></div>
-<div class="c"><h2>睡眠時數（小時）</h2><div id="sl"></div><div class="lg"><i style="background:var(--z2)"></i>深睡<i style="background:var(--z1)"></i>淺睡<i style="background:var(--z4)"></i>REM</div></div>
-<div class="c"><h2>HRV（昨夜平均 / 7 日平均）</h2><div id="hv"></div></div>
+<section id="race"><div class="c" id="hero" hidden style="margin-bottom:12px"></div>
+<div class="c" id="dt" hidden><h2></h2><div class="sub" id="ds"></div><div class="w" id="dg" style="margin-top:8px"></div></div></section>
+<section id="sleep"><h2 class="sec">睡眠與恢復</h2><div class="w">
+<div class="c"><h2>睡眠時數（小時，▼＝賽事當天早晨）</h2><div id="sl"></div><div class="lg"><i style="background:var(--z2)"></i>深睡<i style="background:var(--z1)"></i>淺睡<i style="background:var(--z4)"></i>REM</div></div>
+<div class="c"><h2>HRV（昨夜平均 / 7 日平均，灰帶＝個人平衡範圍）</h2><div id="hv"></div></div>
 <div class="c"><h2>靜息心率</h2><div id="rh"></div></div>
 <div class="c"><h2>Body Battery 每日最高</h2><div id="bb"></div></div>
-</div></main>
+</div></section>
+<section id="trend"><h2 class="sec">訓練趨勢</h2><div class="w">
+<div class="c"><h2>每週跑量（公里）</h2><div id="wk"></div><div class="lg"><i style="background:var(--z2)"></i>練習<i style="background:var(--z5)"></i>賽事</div></div>
+<div class="c"><h2>每月趨勢</h2><div class="ft" id="mt"></div><div id="mc"></div></div>
+<div class="c"><h2>每次跑步配速（分/公里，越高越快；紅點＝賽事）</h2><div id="pc"></div></div>
+<div class="c"><h2>每次跑步平均心率（紅點＝賽事）</h2><div id="hr"></div></div>
+<div class="c"><h2>近 30 天跑步心率區間</h2><div class="zb" id="zb"></div><div class="lg" id="zl"></div></div>
+</div>
+<div class="c" style="margin-top:10px"><h2>跑步紀錄（點一列看逐公里明細）</h2><div class="ft" id="ft"></div><div style="overflow-x:auto"><table id="tb"></table></div></div></section>
+<section id="timeline"><h2 class="sec">賽事時間軸</h2><div class="c"><h2>賽事成績（點一列看逐公里明細）</h2><div id="rp"></div><div style="overflow-x:auto"><table id="rt"></table></div></div></section>
+<section id="records"><h2 class="sec">紀錄與累計</h2><div class="c" id="t365" style="margin-bottom:10px"></div><div class="w">
+<div class="c"><h2>5K / 10K / 半馬 / 全馬 最佳（整場活動）</h2><div id="pb" class="g" style="margin:0"></div></div>
+<div class="c"><h2>運動項目分布</h2><div class="ft" id="st"></div><div id="sp"></div></div>
+</div></section>
+</main>
 <script>
 const $=s=>document.querySelector(s),Z=['var(--z1)','var(--z2)','var(--z3)','var(--z4)','var(--z5)'];
 const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null},f=(x,d=0)=>x==null?'–':x.toFixed(d);
@@ -32,33 +51,70 @@ const mmss=v=>Math.floor(v)+':'+String(Math.floor(v%1*60)).padStart(2,'0');
 function chart(id,lab,S,o={}){const el=$('#'+id),n=lab.length;if(!n){el.innerHTML='<div class=sub>尚無資料</div>';return}
 const W=640,H=190,L=40,R=8,T=10,B=22,bar=S[0].bar;let hi,lo;
 if(o.stack){hi=Math.max(...lab.map((_,i)=>S.reduce((a,s)=>a+(s.v[i]||0),0)));lo=0}
-else{const vs=S.flatMap(s=>s.v).filter(v=>v!=null);hi=Math.max(...vs);lo=bar?0:Math.min(...vs)}
+else{const vs=S.flatMap(s=>s.v).concat(o.band?o.band[0].concat(o.band[1]):[]).filter(v=>v!=null);hi=Math.max(...vs);lo=bar?Math.min(0,...vs):Math.min(...vs)}
 if(hi===lo)hi+=1;const pd=(hi-lo)*.08;hi+=pd;if(!bar)lo-=pd;
 const x=i=>L+(i+.5)*(W-L-R)/n,y=v=>o.inv?T+(v-lo)/(hi-lo)*(H-T-B):H-B-(v-lo)/(hi-lo)*(H-T-B),bw=Math.min(26,(W-L-R)/n*.7),fm=o.fmt||(q=>q.toFixed(0));
 let h=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
 for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,yy=y(v);h+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${L-5}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--mu)">${fm(v)}</text>`}
 const st=Math.ceil(n/7);lab.forEach((t,i)=>{if(i%st===0)h+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--mu)">${t}</text>`});
+if(o.band){let u='',l='';o.band[0].forEach((v,i)=>{const t=o.band[1][i];if(v!=null&&t!=null){u+=(u?'L':'M')+x(i)+' '+y(t);l=' L'+x(i)+' '+y(v)+l}});h+=`<path d="${u}${l}Z" fill="var(--ln)" opacity=".8"/>`}
+(o.shade||[]).forEach(([i,c])=>{h+=`<rect x="${x(i)-(W-L-R)/n/2}" y="${T}" width="${(W-L-R)/n}" height="${H-T-B}" fill="${c}"/>`});
 const base=Array(n).fill(0);
-S.forEach(s=>{const c=s.c;if(s.bar)s.v.forEach((v,i)=>{if(v==null)return;const b=o.stack?base[i]:0,y1=y(b+v),y0=y(b);h+=`<rect x="${x(i)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.abs(y0-y1)}" fill="${c}" rx="2"/>`;if(o.stack)base[i]+=v});
+S.forEach(s=>{const c=s.c;if(s.bar)s.v.forEach((v,i)=>{if(v==null)return;const b=o.stack?base[i]:0,y1=y(b+v),y0=y(b);h+=`<rect x="${x(i)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.abs(y0-y1)}" fill="${s.cs?s.cs[i]||c:c}" rx="2"/>`;if(o.stack)base[i]+=v});
 else{let d='',p=0;s.v.forEach((v,i)=>{if(v==null){p=0;return}d+=(p?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);p=1});h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${s.dash||0}"/>`;if(n<=45&&!s.dash)s.v.forEach((v,i)=>{if(v!=null)h+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="${c}"/>`})}});
-el.innerHTML=h+'</svg>'}
-fetch('data/data.json').then(r=>r.json()).then(d=>{
-const days=Object.entries(d.days).slice(-30),runs=d.activities.filter(a=>/running/.test(a.type||'')),dl=([k])=>k.slice(5);
+(o.mark||[]).forEach(i=>{h+=`<text x="${x(i)}" y="${T+6}" text-anchor="middle" font-size="11" fill="var(--z5)">▼</text>`});el.innerHTML=h+'</svg>'}
+Promise.all([fetch('data/data.json').then(r=>r.json()),fetch('data/races.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,rc])=>{D=d;RACES=rc;ACT=d.activities;
+RUNS=ACT.filter(a=>/running/.test(a.type||'')).sort((a,b)=>b.date.localeCompare(a.date));RD=new Set(RUNS.filter(a=>a.race).map(a=>a.date.slice(0,10)));
+const days=Object.entries(d.days).slice(-60),dl=([k])=>k.slice(5),dd=days.map(dl);
 $('#up').textContent='更新時間 '+new Date(d.updated).toLocaleString('zh-TW');
-const cut=new Date(Date.now()-7*864e5).toLocaleDateString('sv'),r7=runs.filter(a=>a.date.slice(0,10)>=cut),last=k=>[...days].reverse().map(x=>x[1][k]).find(v=>v!=null);
+const cut=new Date(Date.now()-7*864e5).toLocaleDateString('sv'),r7=RUNS.filter(a=>a.date.slice(0,10)>=cut),last=k=>[...days].reverse().map(x=>x[1][k]).find(v=>v!=null);
 [[f(r7.reduce((s,a)=>s+a.km,0),1),'近 7 天跑量（公里）'],[r7.length,'近 7 天跑步次數'],[f(last('rhr')),'靜息心率'],[f(last('score')),'最近睡眠分數'],[f(last('hrv')),'HRV 昨夜平均'],[f(last('vo2'),1),'VO2 Max']].forEach(([v,t])=>$('#k').insertAdjacentHTML('beforeend',`<div class="k"><b>${v}</b><span>${t}</span></div>`));
-const wk={};runs.forEach(a=>{const[y,m,dd]=a.date.slice(0,10).split('-').map(Number),u=new Date(Date.UTC(y,m-1,dd));u.setUTCDate(u.getUTCDate()-(u.getUTCDay()+6)%7);const k=u.toISOString().slice(5,10);wk[k]=(wk[k]||0)+a.km});
-const wl=Object.keys(wk).slice(-12);chart('wk',wl,[{bar:1,c:'var(--z2)',v:wl.map(k=>+wk[k].toFixed(1))}],{fmt:q=>q.toFixed(0)});
-const r30=runs.filter(a=>a.speed).slice(-30),rl=r30.map(a=>a.date.slice(5,10));
-chart('pc',rl,[{c:'var(--z3)',v:r30.map(a=>1000/a.speed/60)}],{inv:1,fmt:mmss});
-chart('hr',rl,[{c:'var(--z5)',v:r30.map(a=>a.hr)}]);
-const z=[0,0,0,0,0];runs.filter(a=>a.date.slice(0,10)>=new Date(Date.now()-30*864e5).toLocaleDateString('sv')).forEach(a=>a.z.forEach((v,i)=>z[i]+=v));const zt=z.reduce((s,v)=>s+v,0)||1;
+const wk={};RUNS.forEach(a=>{const[y,m,q]=a.date.slice(0,10).split('-').map(Number),u=new Date(Date.UTC(y,m-1,q));u.setUTCDate(u.getUTCDate()-(u.getUTCDay()+6)%7);const k=u.toISOString().slice(5,10),w=wk[k]=wk[k]||[0,0];w[a.race?1:0]+=a.km});
+const wl=Object.keys(wk).sort().slice(-12);chart('wk',wl,[{bar:1,c:'var(--z2)',v:wl.map(k=>+wk[k][0].toFixed(1))},{bar:1,c:'var(--z5)',v:wl.map(k=>+wk[k][1].toFixed(1))}],{stack:1});
+const z=[0,0,0,0,0],c30=new Date(Date.now()-30*864e5).toLocaleDateString('sv');RUNS.filter(a=>a.date.slice(0,10)>=c30).forEach(a=>a.z.forEach((v,i)=>z[i]+=v));const zt=z.reduce((s,v)=>s+v,0)||1;
 $('#zb').innerHTML=z.map((v,i)=>`<div style="flex:${v};background:${Z[i]}"></div>`).join('');
 $('#zl').innerHTML=z.map((v,i)=>`<i style="background:${Z[i]}"></i>Z${i+1} ${(v/zt*100).toFixed(0)}%`).join('');
-const dd=days.map(dl),h=s=>days.map(x=>x[1][s]!=null?x[1][s]/3600:null);
-chart('sl',dd,[{bar:1,c:'var(--z2)',v:h('deep')},{bar:1,c:'var(--z1)',v:h('light')},{bar:1,c:'var(--z4)',v:h('rem')}],{stack:1,fmt:q=>q.toFixed(0)});
-chart('hv',dd,[{c:'var(--z2)',v:days.map(x=>x[1].hrv)},{c:'var(--z4)',dash:'5 4',v:days.map(x=>x[1].hrvWeekly)}]);
+const h=s=>days.map(x=>x[1][s]!=null?x[1][s]/3600:null);
+chart('sl',dd,[{bar:1,c:'var(--z2)',v:h('deep')},{bar:1,c:'var(--z1)',v:h('light')},{bar:1,c:'var(--z4)',v:h('rem')}],{stack:1,mark:days.map(([k],i)=>RD.has(k)?i:-1).filter(i=>i>=0)});
+chart('hv',dd,[{c:'var(--z2)',v:days.map(x=>x[1].hrv)},{c:'var(--z4)',dash:'5 4',v:days.map(x=>x[1].hrvWeekly)}],{band:[days.map(x=>x[1].hrvLow),days.map(x=>x[1].hrvHigh)]});
 chart('rh',dd,[{c:'var(--z5)',v:days.map(x=>x[1].rhr)}]);
 chart('bb',dd,[{bar:1,c:'var(--z3)',v:days.map(x=>x[1].bbMax)}]);
-}).catch(e=>{$('#up').textContent='還沒有資料：請先到 Actions 執行「Sync Garmin data」（'+e+'）'});
+summary();hero();month();sport();pbs();races();draw()}).catch(e=>{$('#up').textContent='還沒有資料：請先到 Actions 執行「Sync Garmin data」（'+e+'）'});
+let D,RUNS=[],ACT=[],RACES={},F='all',MT='km',ST='h',RD=new Set();
+const tm=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${c}`:`${m}:${c}`},pm=v=>v?mmss(1000/v/60):'–',tag=a=>a.race?'<span class="tg r">賽事</span>':'<span class="tg">練習</span>';
+function draw(){const L=RUNS.filter(a=>F==='all'||(F==='race')===!!a.race);
+$('#ft').innerHTML=[['all','全部',RUNS.length],['train','練習',RUNS.filter(a=>!a.race).length],['race','賽事',RUNS.filter(a=>a.race).length]].map(([k,t,n])=>`<button class="${F===k?'on':''}" onclick="F='${k}';draw()">${t} ${n}</button>`).join('');
+const c=L.filter(a=>a.speed).slice(0,30).reverse(),lb=c.map(a=>a.date.slice(5,10)),rc=g=>c.map(a=>a.race?g(a):null),ps=a=>1000/a.speed/60;
+chart('pc',lb,[{c:'var(--z2)',v:c.map(ps)},{c:'var(--z5)',v:rc(ps)}],{inv:1,fmt:mmss});
+chart('hr',lb,[{c:'var(--z4)',v:c.map(a=>a.hr)},{c:'var(--z5)',v:rc(a=>a.hr)}]);
+$('#tb').innerHTML='<tr><th>日期<th>類型<th>距離 km<th>時間<th>配速<th>平均心率<th>最大心率<th>爬升 m<th>步頻<th>訓練效果</tr>'+L.map(a=>`<tr onclick="detail(${a.id})"><td>${a.date.slice(0,10)}<td>${tag(a)}<td>${a.km.toFixed(2)}<td>${tm(a.min*60)}<td>${pm(a.speed)}<td>${f(a.hr)}<td>${f(a.maxHr)}<td>${f(a.elev)}<td>${f(a.cad)}<td>${f(a.te,1)}</tr>`).join('')}
+const NM={running:'跑步',trail_running:'越野跑',treadmill_running:'跑步機',cycling:'自行車',road_biking:'自行車',indoor_cycling:'室內單車',lap_swimming:'游泳',open_water_swimming:'游泳',walking:'健走',hiking:'登山健行',strength_training:'重量訓練',yoga:'瑜伽'};
+function hero(){const r=RUNS.find(a=>a.race);if(!r){$("#nr").hidden=true;return}const i=RACES[r.id]||{},s=r.sp||[],ps=s.reduce((t,p)=>t+(p.p||0),0),e=$('#hero');e.hidden=false;$('#nr').textContent=(i.name||'最新賽事')+' 剖析';detail(r.id,1);
+e.innerHTML=`<div class="sub">最新賽事 · ${r.date.slice(0,10)}${i.name?' · '+i.name:''}</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;margin-top:4px"><div><div style="font-size:44px;font-weight:600;line-height:1.1">${i.net||tm(r.min*60)}</div><div class="sub">${i.net?'官方淨時間（手錶 '+tm(r.min*60)+'）':'手錶時間'} · ${r.km.toFixed(2)} 公里 · ${pm(r.speed)}/公里</div></div><div class="sub" style="line-height:1.9">平均／最大心率 ${f(r.hr)}／${f(r.maxHr)}${s.length?'<br>停頓 '+tm(ps):''}${i.rank?'<br>總排名 '+i.rank:''}${i.agRank?'<br>分組排名 '+i.agRank:''}</div></div><div class="ft" style="margin:10px 0 0"><button onclick="detail(${r.id})">看逐公里明細</button></div>`}
+function month(){const m={},v={};RUNS.forEach(a=>{const k=a.date.slice(0,7),o=m[k]=m[k]||{km:0,t:0,h:[],l:0};o.km+=a.km;o.t+=a.min;if(a.hr)o.h.push(a.hr);o.l+=a.load||0});
+Object.entries(D.days).forEach(([k,x])=>{if(x.vo2)(v[k.slice(0,7)]=v[k.slice(0,7)]||[]).push(x.vo2)});
+const ks=Object.keys(m).sort().slice(-18),t0=MT,vals=ks.map(k=>t0==='km'?+m[k].km.toFixed(1):t0==='pace'?(m[k].km?m[k].t/m[k].km:null):t0==='hr'?avg(m[k].h):t0==='vo2'?avg(v[k]||[]):Math.round(m[k].l));
+chart('mc',ks.map(k=>k.slice(2).replace('-','/')),[{bar:t0==='km'||t0==='load',c:'var(--z2)',v:vals}],{fmt:t0==='pace'?mmss:undefined,inv:t0==='pace'});
+$('#mt').innerHTML=[['km','距離'],['pace','配速'],['hr','心率'],['vo2','VO2max'],['load','訓練負荷']].map(([k,t])=>`<button class="${MT===k?'on':''}" onclick="MT='${k}';month()">${t}</button>`).join('')}
+function sport(){const m={};ACT.forEach(a=>{const k=NM[a.type]||a.type||'其他',o=m[k]=m[k]||{h:0,km:0,n:0};o.h+=a.min/60;o.km+=a.km;o.n++});
+const e=Object.entries(m).sort((a,b)=>b[1][ST]-a[1][ST]),mx=Math.max(...e.map(x=>x[1][ST]),1);
+$('#st').innerHTML=[['h','時數'],['km','距離'],['n','次數']].map(([k,t])=>`<button class="${ST===k?'on':''}" onclick="ST='${k}';sport()">${t}</button>`).join('');
+$('#sp').innerHTML=e.map(([k,o],i)=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>${k}</span><span class="sub">${o.h.toFixed(1)} 小時 · ${o.km.toFixed(0)} km · ${o.n} 次</span></div><div style="height:8px;border-radius:4px;background:var(--ln);margin-top:4px"><div style="width:${o[ST]/mx*100}%;height:8px;border-radius:4px;background:${Z[i%5]}"></div></div></div>`).join('')}
+function pbs(){$('#pb').innerHTML=[['5K',4.9,5.6],['10K',9.9,10.8],['半馬',20.9,22.5],['全馬',41.9,44]].map(([n,a,b])=>{const c=RUNS.filter(x=>x.km>=a&&x.km<b&&x.min>0).sort((p,q)=>p.min/p.km-q.min/q.km)[0];return`<div class="k"><span>${n}${c?' · '+c.date.slice(0,10):''}</span><b>${c?tm(c.min*60):'–'}</b>${c?`<span>${pm(c.speed)}/公里 · 均心率 ${f(c.hr)}</span>`:''}</div>`}).join('')}
+function races(){const rl=RUNS.filter(a=>a.race);
+$('#rt').innerHTML='<tr><th>日期<th>名稱<th>距離 km<th>手錶時間<th>官方時間<th>配速<th>均心率<th>爬升 m<th>排名</tr>'+(rl.map(a=>{const i=RACES[a.id]||{};return`<tr onclick="detail(${a.id})"><td>${a.date.slice(0,10)}<td>${i.name||'（未命名）'}<td>${a.km.toFixed(2)}<td>${tm(a.min*60)}<td>${i.net||'–'}<td>${pm(a.speed)}<td>${f(a.hr)}<td>${f(a.elev)}<td>${i.rank||'–'}</tr>`}).join('')||'<tr><td>還沒有標成「比賽」的活動</tr>');
+const rs=[...rl].reverse().filter(a=>a.speed);chart('rp',rs.map(a=>a.date.slice(2,10)),[{c:'var(--z5)',v:rs.map(a=>1000/a.speed/60)}],{inv:1,fmt:mmss})}
+function detail(id,q){const a=RUNS.find(x=>x.id===id),el=$('#dt'),s=a.sp||[],i=RACES[a.id]||{};let cu=0;const lb=s.map(p=>{cu+=p.d;return cu%1000?(cu/1000).toFixed(1):cu/1000}),hz=D.hrz||[],zi=h=>{let k=0;if(h)hz.forEach((x,j)=>{if(x!=null&&h>=x)k=j});return k};
+el.hidden=false;el.querySelector('h2').innerHTML=`${a.date.slice(0,10)} ${tag(a)} ${i.name||''} ${a.km.toFixed(2)} 公里 · ${tm(a.min*60)} · ${pm(a.speed)}/公里 <span class="sub">活動編號 ${a.id}</span>`;
+const up=s.reduce((t,p)=>t+p.up,0),dn=s.reduce((t,p)=>t+p.down,0),ph=s.reduce((t,p)=>t+(p.p||0),0),hf=Math.ceil(s.length/2);
+$('#ds').textContent=`平均心率 ${f(a.hr)} · 最大心率 ${f(a.maxHr)} · 爬升 ${f(s.length?up:a.elev)} m`+(s.length?` · 下降 ${f(dn)} m · 前半／後半平均心率 ${f(avg(s.slice(0,hf).map(p=>p.hr)))}／${f(avg(s.slice(hf).map(p=>p.hr)))} · 停頓 ${tm(ph)}`:'')+` · 步頻 ${f(a.cad)} · 訓練負荷 ${f(a.load)}`;
+if(!s.length){$('#dg').innerHTML='<div class="sub">這次還沒有逐公里資料，之後的同步會補上。</div>';if(!q)el.scrollIntoView({behavior:'smooth'});return}
+$('#dg').innerHTML=`<div style="grid-column:1/-1"><h2>每公里用時（柱高＝配速，越高越慢）</h2><div id="d1"></div><div class="lg">${Z.map((c,k)=>`<i style="background:${c}"></i>心率 Z${k+1}`).join('')}<i style="background:var(--z5)"></i>停頓<i style="background:rgba(217,71,43,.3)"></i>上坡 ≥2%<i style="background:rgba(79,159,207,.4)"></i>下坡 ≤-2%</div></div>`+[['d2','每公里平均心率'],['d3','海拔（公尺）'],['d4','每公里坡度（%）']].map(([k,t])=>`<div><h2>${t}</h2><div id="${k}"></div></div>`).join('');
+chart('d1',lb,[{bar:1,c:Z[1],cs:s.map(p=>Z[zi(p.hr)]),v:s.map(p=>p.s/p.d*1000/60)},{bar:1,c:'var(--z5)',v:s.map(p=>(p.p||0)/p.d*1000/60)}],{stack:1,fmt:mmss,shade:s.map((p,k)=>Math.abs(p.g||0)>=2?[k,p.g>0?'rgba(217,71,43,.13)':'rgba(79,159,207,.18)']:null).filter(Boolean)});
+chart('d2',lb,[{c:'var(--z5)',v:s.map(p=>p.hr)}]);chart('d3',lb,[{c:'var(--z3)',v:s.map(p=>p.alt)}]);chart('d4',lb,[{bar:1,c:'var(--z4)',v:s.map(p=>p.g)}],{fmt:q=>q.toFixed(1)});
+if(!q)el.scrollIntoView({behavior:'smooth'})}
+function summary(){const c=ACT.filter(a=>a.date).map(a=>a.date.slice(0,10)).sort(),a0=c[0]||'',a1=c[c.length-1]||'',km=RUNS.reduce((t,a)=>t+a.km,0),r=RUNS.find(a=>a.race),i=r?RACES[r.id]||{}:{};
+$('#sm').innerHTML=`${a0} 至 ${a1} 共跑了 <b>${km.toFixed(1)}</b> 公里、<b>${RUNS.length}</b> 次。`+(r?`最新賽事 ${i.name||r.date.slice(0,10)}，${i.net?'官方淨時間':'手錶時間'} <b>${i.net||tm(r.min*60)}</b>。`:'');
+const cut=new Date(Date.now()-365*864e5).toLocaleDateString('sv'),y=ACT.filter(a=>a.date&&a.date.slice(0,10)>=cut),rk=y.filter(a=>/running/.test(a.type||'')).reduce((t,a)=>t+a.km,0);
+$('#t365').innerHTML=`<div class="sub">最近 365 天（資料從 ${a0>cut?a0:cut} 起）</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end"><div><b style="font-size:40px">${(y.reduce((t,a)=>t+a.min,0)/60).toFixed(1)}</b> 小時</div><div class="sub" style="line-height:1.9">活動 ${y.length} 筆<br>距離 ${y.reduce((t,a)=>t+a.km,0).toFixed(1)} km<br>其中跑步 ${rk.toFixed(1)} km</div></div>`}
 </script></body></html>
